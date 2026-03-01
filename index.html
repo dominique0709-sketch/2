@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación Boda</title>
+<style>
+/* RESET */
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Georgia', serif; background:#fdfaf6; color:#4a4a4a; text-align:center; overflow-x:hidden; }
+
+/* SECCIONES */
+.section { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:100px 20px; }
+.hidden { display:none; }
+
+/* CORAZÓN INICIAL */
+.heart-container { cursor:pointer; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+.heart { width:160px; height:160px; position:relative; transform:rotate(-45deg); animation:pulse 1s ease-in-out infinite; }
+.heart::before, .heart::after { content:""; position:absolute; width:160px; height:160px; background:#d8c3b0; border-radius:50%; }
+.heart::before { top:-80px; left:0; }
+.heart::after { left:80px; top:0; }
+@keyframes pulse { 0%{transform:rotate(-45deg) scale(1);} 50%{transform:rotate(-45deg) scale(1.2);} 100%{transform:rotate(-45deg) scale(1);} }
+.heart-text { font-size:40px; font-weight:bold; margin-top:45px; color:#8b5e3c; letter-spacing:3px; }
+
+/* CARTA */
+.card { background:#fffaf0; padding:80px 50px; border-radius:35px; box-shadow:0 25px 60px rgba(0,0,0,0.12); max-width:520px; text-align:center; margin:70px 0; }
+.card h2 { color:#8b5e3c; margin-bottom:45px; font-size:32px; }
+.button { margin-top:45px; padding:16px 50px; border:none; background:#8b5e3c; color:white; border-radius:35px; font-size:18px; cursor:pointer; transition:0.3s; }
+.button:hover { background:#a07655; }
+
+/* HERO CON FOTO DE FONDO */
+.hero { background:url('https://via.placeholder.com/800x1200') center/cover no-repeat; position:relative; color:white; width:100%; height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; transition:1s ease; }
+.hero::before { content:""; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.35);}
+.hero-content { position:relative; z-index:2; text-align:center; }
+.hero h1 { font-size:48px; margin-bottom:30px; color:white; text-shadow:0 0 10px rgba(0,0,0,0.5);}
+.countdown { font-size:36px; letter-spacing:2px; background:rgba(255,255,255,0.2); padding:12px 25px; border-radius:20px; }
+
+/* BLOQUES DE CONTENIDO */
+.info { padding:80px 40px; background:#ffffff; max-width:900px; margin:60px auto; border-radius:35px; box-shadow:0 20px 50px rgba(0,0,0,0.08); text-align:left; position:relative; }
+.info h2 { font-weight:normal; letter-spacing:2px; margin-top:60px; margin-bottom:40px; text-align:center; color:#8b5e3c; font-size:32px; }
+
+/* GALERÍA */
+.gallery img { width:85%; max-width:400px; border-radius:25px; margin:40px 0; }
+
+/* INPUTS Y TEXTAREA */
+input, textarea { width:90%; padding:18px; margin:35px 0; border-radius:15px; border:1px solid #ddd; font-family:inherit; }
+
+/* BOTONES DE CONFIRMACIÓN */
+.option-btn { display:block; margin:25px auto; width:85%; padding:20px; border-radius:35px; border:none; background:#8b5e3c; color:white; cursor:pointer; font-size:18px; transition:0.3s;}
+.option-btn:hover { background:#a07655; }
+.confirmed { background:#76c893 !important; }
+.canceled { background:#f06c6c !important; }
+
+/* SEPARADORES DECORATIVOS */
+.separator { height:3px; width:140px; background:#8b5e3c; margin:50px auto; border-radius:3px; position:relative; }
+.separator::before, .separator::after { content:""; position:absolute; width:50px; height:2px; background:#8b5e3c; top:-15px; border-radius:2px; }
+.separator::before { left:0; }
+.separator::after { right:0; left:auto; }
+
+/* FLORES FINAS CSS */
+.flower { width:50px; height:50px; border-radius:50%; background:radial-gradient(circle at center, #fff 0%, #d8c3b0 100%); position:absolute; z-index:1; opacity:0.7; }
+.flower.top-left { top:30px; left:30px; }
+.flower.top-right { top:30px; right:30px; }
+.flower.bottom-left { bottom:30px; left:30px; }
+.flower.bottom-right { bottom:30px; right:30px; }
+</style>
+</head>
+<body>
+
+<!-- FLORES DECORATIVAS -->
+<div class="flower top-left"></div>
+<div class="flower top-right"></div>
+<div class="flower bottom-left"></div>
+<div class="flower bottom-right"></div>
+
+<!-- CORAZÓN INICIAL -->
+<div class="section" id="heartSection">
+  <div class="heart-container" onclick="mostrarCarta()">
+    <div class="heart"></div>
+    <div class="heart-text">PULSA</div>
+  </div>
+</div>
+
+<!-- CARTA -->
+<div class="section hidden" id="cartaSection">
+  <div class="card">
+    <h2>Invitación Exclusiva</h2>
+    <p>Esta invitación es para ti, <span contenteditable="true" id="nombreInvitado">[Nombre]</span></p>
+    <div class="separator"></div>
+    <button class="button" onclick="abrirInvitacion()">Abrir</button>
+  </div>
+</div>
+
+<!-- HERO CON FOTO DE FONDO -->
+<div class="section hero hidden" id="hero">
+  <div class="hero-content">
+    <h1>Boda de Johanna & Paolo</h1>
+    <div class="countdown" id="countdown">XXX días</div>
+  </div>
+</div>
+
+<!-- CONTENIDO -->
+<div class="info hidden" id="contenido">
+
+<h2>Ceremonia</h2>
+<p contenteditable="true" id="ceremoniaFecha">Sábado XX de Noviembre</p>
+<p contenteditable="true" id="ceremoniaLugar">Salón de Eventos XXXX</p>
+<a href="https://www.google.com/maps" target="_blank"><button class="button">Cómo llegar</button></a>
+
+<div class="separator"></div>
+
+<h2>Retrato de nuestro amor</h2>
+<div class="gallery">
+<img src="https://via.placeholder.com/400" contenteditable="true">
+<img src="https://via.placeholder.com/400" contenteditable="true">
+</div>
+
+<div class="separator"></div>
+
+<h2>Música</h2>
+<p>¿Cuál es la canción que no puede faltar?</p>
+<input type="text" placeholder="Sugerir canción">
+
+<div class="separator"></div>
+
+<h2>Tips y notas</h2>
+<p contenteditable="true">
+• Ser puntuales<br>
+• Confirmar asistencia antes de la fecha<br>
+• Llevar abrigo para disfrutar de los espacios exteriores
+</p>
+
+<div class="separator"></div>
+
+<h2>Regalos</h2>
+<p>Para quienes deseen hacer un regalo en efectivo, contaremos con una cuenta bancaria:</p>
+<p contenteditable="true" id="cuentaBancaria">Datos: XXX XXXX</p>
+
+<div class="separator"></div>
+
+<h2>Confirmación</h2>
+<button class="option-btn" id="btnSi">Sí, confirmo</button>
+<button class="option-btn" id="btnNo">No puedo asistir</button>
+<textarea placeholder="Información importante (ej: soy vegetariano)"></textarea>
+
+<p class="small" style="margin-top:60px;">Con amor, Johanna & Paolo</p>
+</div>
+
+<script>
+// Mostrar carta al hacer click en corazón
+function mostrarCarta(){
+  document.getElementById("heartSection").classList.add("hidden");
+  document.getElementById("cartaSection").classList.remove("hidden");
+}
+
+// Abrir invitación
+function abrirInvitacion(){
+  document.getElementById("cartaSection").classList.add("hidden");
+  document.getElementById("hero").classList.remove("hidden");
+  document.getElementById("contenido").classList.remove("hidden");
+}
+
+// Contador regresivo (aún no definido)
+var fechaEvento = new Date("2026-11-20 18:00:00").getTime();
+setInterval(function(){
+  var ahora = new Date().getTime();
+  var distancia = fechaEvento - ahora;
+  var dias = Math.floor(distancia / (1000*60*60*24));
+  document.getElementById("countdown").innerHTML = distancia>0 ? dias + " días" : "¡Es hoy!";
+},1000);
+
+// Botones de confirmación interactivos
+document.getElementById("btnSi").addEventListener("click", function(){
+  this.classList.add("confirmed");
+  document.getElementById("btnNo").classList.remove("canceled");
+});
+document.getElementById("btnNo").addEventListener("click", function(){
+  this.classList.add("canceled");
+  document.getElementById("btnSi").classList.remove("confirmed");
+});
+</script>
+
+</body>
+</html>
